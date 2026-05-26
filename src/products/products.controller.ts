@@ -1,0 +1,15 @@
+import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Patch, Post, Put, Query } from '@nestjs/common';
+import { ProductsService } from './products.service';
+import { Product } from './products.model';
+
+@Controller('products')
+export class ProductsController {
+  constructor(private readonly productsService: ProductsService) { }
+  @Get()
+  getProducts(
+    @Query('sortBy') sortBy: string,
+    @Query('sortOrder') sortOrder: string
+  ): { products: Product[]; } {
+    return { products: this.productsService.getProducts(sortBy, sortOrder) };
+  }
+}
