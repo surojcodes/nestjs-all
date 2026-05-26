@@ -12,4 +12,9 @@ export class ProductsController {
   ): { products: Product[]; } {
     return { products: this.productsService.getProducts(sortBy, sortOrder) };
   }
+
+  @Get(':id')
+  getProduct(@Param('id') productId: string) {
+    return this.productsService.getProduct(productId);
+  }
 }

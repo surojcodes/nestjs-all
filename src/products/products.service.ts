@@ -18,5 +18,19 @@ export class ProductsService {
     }
     return this.product;
   }
+  getProduct(id: string): Product | undefined {
+    const [product] = this.findProduct(id);
+    if (!product) {
+      throw new NotFoundException('Could not find product.');
+    }
+    return product;
+  }
 
+  private findProduct(id: string): [Product, number] {
+    const productIndex = this.product.findIndex((p) => p.id === id);
+    if (productIndex === -1) {
+      throw new NotFoundException('Could not find product.');
+    }
+    return [this.product[productIndex], productIndex];
+  }
 }
