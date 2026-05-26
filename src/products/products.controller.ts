@@ -41,5 +41,9 @@ export class ProductsController {
     return this.productsService.partialUpdateProduct(productId, productData);
   }
 
-
+  @Delete(':id')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  deleteProduct(@Param('id') productId: string) {
+    return this.productsService.deleteProduct(productId);
+  }
 }

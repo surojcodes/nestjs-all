@@ -64,5 +64,11 @@ export class ProductsService {
     return updatedProduct;
   }
 
-
+  deleteProduct(id: string) {
+    const [product, index] = this.findProduct(id);
+    if (!product) {
+      throw new NotFoundException('Could not find product.');
+    }
+    this.product.splice(index, 1);
+  }
 }
