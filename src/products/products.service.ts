@@ -18,6 +18,7 @@ export class ProductsService {
     }
     return this.product;
   }
+
   getProduct(id: string): Product | undefined {
     const [product] = this.findProduct(id);
     if (!product) {
@@ -40,4 +41,18 @@ export class ProductsService {
     }
     return [this.product[productIndex], productIndex];
   }
+
+  updateProduct(
+    id: string,
+    productData: Product) {
+    const [product, index] = this.findProduct(id);
+    const updatedProduct = {
+      title: productData.title ?? null,
+      description: productData.description ?? null,
+      price: productData.price ?? null,
+    };
+    this.product[index] = { ...product, ...updatedProduct };
+    return updatedProduct;
+  }
+
 }

@@ -26,4 +26,13 @@ export class ProductsController {
     const prodId = this.productsService.insertProduct(productTitle, productDescription, productPrice);
     return { id: prodId };
   }
+
+  @Put(':id')
+  updateProduct(
+    @Param('id') productId: string,
+    @Body() productData: Product) {
+    return this.productsService.updateProduct(productId, productData);
+  }
+
+
 }
