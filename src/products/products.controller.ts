@@ -17,4 +17,13 @@ export class ProductsController {
   getProduct(@Param('id') productId: string) {
     return this.productsService.getProduct(productId);
   }
+
+  @Post()
+  addProduct(
+    @Body('title') productTitle: string,
+    @Body('description') productDescription: string,
+    @Body('price') productPrice: string) {
+    const prodId = this.productsService.insertProduct(productTitle, productDescription, productPrice);
+    return { id: prodId };
+  }
 }

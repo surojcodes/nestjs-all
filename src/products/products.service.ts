@@ -26,6 +26,13 @@ export class ProductsService {
     return product;
   }
 
+  insertProduct(title: string, description: string, price: string): string {
+    const prodId = Math.floor(Math.random() * Date.now()).toString(16);
+    const newProduct = new Product(prodId, title, description, Number(price));
+    this.product.push(newProduct);
+    return prodId;
+  }
+
   private findProduct(id: string): [Product, number] {
     const productIndex = this.product.findIndex((p) => p.id === id);
     if (productIndex === -1) {
