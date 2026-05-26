@@ -55,4 +55,14 @@ export class ProductsService {
     return updatedProduct;
   }
 
+  partialUpdateProduct(
+    id: string,
+    productData: Partial<Product>) {
+    const [product, index] = this.findProduct(id);
+    const updatedProduct = { ...product, ...productData };
+    this.product[index] = updatedProduct;
+    return updatedProduct;
+  }
+
+
 }

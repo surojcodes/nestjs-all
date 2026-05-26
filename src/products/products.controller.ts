@@ -34,5 +34,12 @@ export class ProductsController {
     return this.productsService.updateProduct(productId, productData);
   }
 
+  @Patch(':id')
+  partialUpdateProduct(
+    @Param('id') productId: string,
+    @Body() productData: Partial<Product>) {
+    return this.productsService.partialUpdateProduct(productId, productData);
+  }
+
 
 }
